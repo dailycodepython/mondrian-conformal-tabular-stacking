@@ -11,14 +11,14 @@ Using **zero handcrafted features** (raw tabular columns only across 700,000 tra
 Instead of combining raw model probabilities or uncalibrated ranks, this framework maps diverse model families (`LightGBM`, `XGBoost`, `HistGradientBoosting`, and `Quantile-Spline Logistic Regression`) into class-conditional p-values:
 
 1. **Class-Conditional Nonconformity (Mondrian CP, Rejoinder p. 38):**
-   Computes \(\alpha_i = \vert{}y_i - \hat{p}_i\vert{}\) and maintains separate calibration pools for majority (Y=0) and minority (Y=1) classes, eliminating probability skew under class imbalance (`16% / 84%`).
+   Computes $\alpha_i = \vert{}y_i - \hat{p}_i\vert{}$ and maintains separate calibration pools for majority (Y=0) and minority (Y=1) classes, eliminating probability skew under class imbalance (`16% / 84%`).
 2. **Deterministic Mid-P Smoothing:**
    Resolves discrete rank ties on tabular duplicates without injecting Monte Carlo noise η:
-   \[p_Y = \frac{\text{count}_{>} + 0.5 \cdot \text{count}_{=} + 0.5}{n_{\text{cal}} + 1}\]
+   $[p_Y = \frac{\text{count}_{>} + 0.5 \cdot \text{count}_{=} + 0.5}{n_{\text{cal}} + 1}\]$
 3. **Fold-Isolated Calibration (Leak-Free Variance Alignment):**
    Conformal features are calibrated strictly inside each cross-validation fold against out-of-fold residuals, ensuring identical variance distributions between validation folds and individual test-fold predictions.
 4. **Log-Odds & Credibility Meta-Space:**
-   Feeds an L₂-regularized meta-learner with tail-preserving log-odds logit(p̂), Mondrian differential p₁ - p₀, and log-credibility \(\log \max(p_0, p_1)\).
+   Feeds an L₂-regularized meta-learner with tail-preserving log-odds logit(p̂), Mondrian differential p₁ - p₀, and log-credibility $\log \max(p_0, p_1)$.
 
 ## Empirical Ablation Benchmarks (Raw Features Only, 700k Rows)
 
