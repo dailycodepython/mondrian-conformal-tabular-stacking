@@ -12,9 +12,10 @@ Instead of combining raw model probabilities or uncalibrated ranks, this framewo
 
 1. **Class-Conditional Nonconformity (Mondrian CP, Rejoinder p. 38):**
    Computes $\alpha_i = \vert{}y_i - \hat{p}_i\vert{}$ and maintains separate calibration pools for majority (Y=0) and minority (Y=1) classes, eliminating probability skew under class imbalance (`16% / 84%`).
-2. **Deterministic Mid-P Smoothing:**
-   Resolves discrete rank ties on tabular duplicates without injecting Monte Carlo noise η:
-   $p_Y = \frac{\text{count}_{>} + 0.5 \cdot \text{count}_{=} + 0.5}{n_{\text{cal}} + 1}$
+2. **Deterministic Mid-P Smoothing:** Resolves discrete rank ties on tabular duplicates without injecting Monte Carlo noise $\eta$:
+
+$$p_Y = \frac{N_{>} + 0.5 \, N_{=} + 0.5}{n_{\text{cal}} + 1}$$
+
 
 3. **Fold-Isolated Calibration (Leak-Free Variance Alignment):**
    Conformal features are calibrated strictly inside each cross-validation fold against out-of-fold residuals, ensuring identical variance distributions between validation folds and individual test-fold predictions.
