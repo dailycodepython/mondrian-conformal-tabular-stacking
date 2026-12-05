@@ -26,7 +26,8 @@ $$p_Y = \frac{N_{>} + 0.5 \, N_{=} + 0.5}{n_{\text{cal}} + 1}$$
 
 | Pipeline Stage | OOF ROC-AUC | Public LB | Key Finding |
 | :--- | :---: | :---: | :--- |
-| Baseline `LightGBM` | `0.83519` | — | Confirmed exact `2.00%` label noise tail (\(p_{\text{true}} \le 0.02\)) and `0.00%` test covariate drift. |
+
+| Baseline `LightGBM` | `0.83519` | — | Confirmed exact `2.00%` label noise tail ($p_{\text{true}} \le 0.02$) and `0.00%` test covariate drift. |
 | Simple Rank Blend (4 Models) | `0.83550` | — | Weaker linear/spline learners drag down unweighted rank averaging. |
 | Standard ICP Stack (`LGB+XGB+HGB`) | `0.83559` | `0.83687` | Distribution-free p-value calibration outperforms raw blends on unseen test data. |
 | Mondrian CP + Hard Pseudo-Labels | `0.83572` | `0.83655` | Class-conditional calibration restored class balance (`18.14% / 81.86%`), but hard `0/1` pseudo-labels overfit leaf-wise `LightGBM`. |
