@@ -51,7 +51,7 @@ submission = run_upgraded_conformal_stack(
 ## Repository Structure
 
 * `conformal_stacker.py` — Reusable `MondrianMidPConformalPredictor` class and fold-isolated stacking pipeline.
-* `s6e12_mondrian_midp_conformal_stacking.ipynb` — End-to-end reproducible experiment notebook with diagnostic logs.
+
 
 ## Reference
 
